@@ -1,0 +1,24 @@
+{
+  "building_id": "SCH-003",
+  "method_name": "screen-v0",
+  "method_version": "0.1.0",
+  "inputs": {
+    "inventory": "ASSUMED",
+    "hazard": "MEASURED"
+  },
+  "results": {
+    "annual_collapse_prob": {
+      "value": 0.004,
+      "unit": "1/year",
+      "provenance": "ASSUMED",
+      "std_dev": 0.001,
+      "samples": null,
+      "interval": null,
+      "source_note": null
+    }
+  },
+  "overall_provenance": "ASSUMED",
+  "seed": 202,
+  "timestamp": "2026-01-15T12:00:00Z",
+  "content_hash": "3c88dce81935ca3dd076339de5aee2e83a835f32cf6e27eef67a7bae3f0e61d5"
+}

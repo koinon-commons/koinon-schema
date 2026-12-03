@@ -1,0 +1,15 @@
+{
+  "id": "SCH-004",
+  "location": null,
+  "year_built": null,
+  "storeys": 3,
+  "structural_class": {
+    "URM": 0.5,
+    "RC_FRAME": 0.3,
+    "WOOD": 0.2
+  },
+  "floor_area": null,
+  "occupancy_count": null,
+  "field_provenance": {},
+  "field_history": {}
+}

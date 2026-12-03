@@ -56,7 +56,6 @@ def check_licenses() -> list[str]:
                 errors.append(f"{name}: forbidden license '{lic}'")
                 continue
         if not lic:
-            # Some packages (like pip/wheel/editable or typing-extensions) might have classifier only or minimal metadata
             errors.append(f"{name}: missing license metadata")
             continue
         if not any(ok in low for ok in ALLOWED_KEYWORDS):

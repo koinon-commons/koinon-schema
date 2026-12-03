@@ -1,0 +1,26 @@
+{
+  "building_id": "SCH-001",
+  "method_name": "ambient-vibration",
+  "method_version": "0.1.0",
+  "inputs": {
+    "accel": "MEASURED"
+  },
+  "results": {
+    "freq_1": {
+      "value": 3.2,
+      "unit": "Hz",
+      "provenance": "MEASURED",
+      "std_dev": null,
+      "samples": null,
+      "interval": [
+        3.05,
+        3.35
+      ],
+      "source_note": null
+    }
+  },
+  "overall_provenance": "MEASURED",
+  "seed": 101,
+  "timestamp": "2026-01-15T12:00:00Z",
+  "content_hash": "bbb3dc128ebdfebfc083b4572625c533c66a106e44aeacc0befcfee62a446ae6"
+}

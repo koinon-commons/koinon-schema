@@ -1,0 +1,28 @@
+{
+  "building_id": "SCH-001",
+  "method_name": "school-screen",
+  "method_version": "0.1.0",
+  "inputs": {
+    "inventory": "MEASURED",
+    "fragility": "ILLUSTRATIVE"
+  },
+  "results": {
+    "damage_prob": {
+      "value": 0.012,
+      "unit": "1/year",
+      "provenance": "ILLUSTRATIVE",
+      "std_dev": null,
+      "samples": [
+        0.009,
+        0.012,
+        0.015
+      ],
+      "interval": null,
+      "source_note": null
+    }
+  },
+  "overall_provenance": "ILLUSTRATIVE",
+  "seed": 303,
+  "timestamp": "2026-01-15T12:00:00Z",
+  "content_hash": "5d1a0a118f692158954f1f330e77ae0aed0c39355bd964b3e57568b9acf7abfa"
+}

@@ -1,0 +1,28 @@
+{
+  "building_id": "SCH-004",
+  "method_name": "school-screen",
+  "method_version": "0.1.0",
+  "inputs": {
+    "inventory": "MEASURED",
+    "typology": "DEFAULT",
+    "hazard": "SYNTHETIC"
+  },
+  "results": {
+    "top_k_prob": {
+      "value": 0.42,
+      "unit": "probability",
+      "provenance": "SYNTHETIC",
+      "std_dev": null,
+      "samples": null,
+      "interval": [
+        0.35,
+        0.49
+      ],
+      "source_note": null
+    }
+  },
+  "overall_provenance": "SYNTHETIC",
+  "seed": 505,
+  "timestamp": "2026-01-15T12:00:00Z",
+  "content_hash": "bb149ebd619d1a0d03667ac42a590b34bdac2e0206efc17176f96120530dbb32"
+}

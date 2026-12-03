@@ -1,0 +1,38 @@
+{
+  "id": "SCH-001",
+  "location": {
+    "latitude": 37.7749,
+    "longitude": -122.4194,
+    "precision_m": 10.0,
+    "provenance": "MEASURED"
+  },
+  "year_built": 1972,
+  "storeys": 2,
+  "structural_class": {
+    "RC_FRAME": 0.8,
+    "URM": 0.2
+  },
+  "floor_area": {
+    "value": 2400.0,
+    "unit": "m2",
+    "provenance": "MEASURED",
+    "std_dev": 25.0,
+    "samples": null,
+    "interval": null,
+    "source_note": null
+  },
+  "occupancy_count": {
+    "value": 450.0,
+    "unit": "persons",
+    "provenance": "ASSUMED",
+    "std_dev": null,
+    "samples": null,
+    "interval": [
+      400.0,
+      500.0
+    ],
+    "source_note": null
+  },
+  "field_provenance": {},
+  "field_history": {}
+}

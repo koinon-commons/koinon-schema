@@ -1,0 +1,39 @@
+{
+  "id": "SCH-005",
+  "location": {
+    "latitude": 34.05,
+    "longitude": -118.24,
+    "precision_m": 500.0,
+    "provenance": "SYNTHETIC"
+  },
+  "year_built": 1985,
+  "storeys": 1,
+  "structural_class": null,
+  "floor_area": {
+    "value": 1200.0,
+    "unit": "m2",
+    "provenance": "SYNTHETIC",
+    "std_dev": null,
+    "samples": [
+      1150.0,
+      1200.0,
+      1250.0
+    ],
+    "interval": null,
+    "source_note": null
+  },
+  "occupancy_count": {
+    "value": 200.0,
+    "unit": "persons",
+    "provenance": "SYNTHETIC",
+    "std_dev": null,
+    "samples": null,
+    "interval": [
+      180.0,
+      220.0
+    ],
+    "source_note": null
+  },
+  "field_provenance": {},
+  "field_history": {}
+}
