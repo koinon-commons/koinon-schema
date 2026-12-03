@@ -1,0 +1,25 @@
+{
+  "repo": "koinon-schema",
+  "criteria": [
+    {
+      "id": "S1",
+      "description": "round trip (object to JSON to object) is exact for all examples."
+    },
+    {
+      "id": "S2",
+      "description": "an assessment built from one SYNTHETIC input is tagged SYNTHETIC."
+    },
+    {
+      "id": "S3",
+      "description": "a Building with only an id validates."
+    },
+    {
+      "id": "S4",
+      "description": "the content hash changes when any result changes and is stable across runs and platforms."
+    },
+    {
+      "id": "S5",
+      "description": "the exported JSON Schema validates the examples using a second, independent validator (jsonschema)."
+    }
+  ]
+}
