@@ -1,4 +1,10 @@
-"""Core data models for Koinon Commons."""
+"""Core data models for Koinon Commons.
+
+Defines ``Quantity``, ``Location``, ``Building`` and ``Assessment``. Every
+numeric value is stored with an explicit unit and a provenance tag, and every
+result carries an uncertainty (standard deviation, samples or interval). The
+models validate and record data; they compute no hazard or risk values.
+"""
 
 from __future__ import annotations
 
@@ -13,7 +19,29 @@ from koinon_schema.provenance import Provenance, combine
 
 
 class Quantity(BaseModel):
-    """A numeric value with unit, provenance, and uncertainty."""
+    """A numeric value with unit, provenance, and uncertainty.
+
+    Attributes
+    ----------
+    value : float
+        The value, in the unit given by ``unit``.
+    unit : str
+        Unit label for ``value``, ``std_dev``, ``samples`` and ``interval``
+        (all share it). Must be non-empty.
+    provenance : Provenance
+        Provenance tag of ``value``, as supplied by the caller.
+    std_dev : float or None
+        Standard deviation of ``value``, in ``unit``; non-negative. Describes
+        spread of the estimate, not a guarantee.
+    samples : list of float or None
+        Draws representing the uncertainty of ``value``, in ``unit``; not empty
+        when given.
+    interval : tuple of float or None
+        Lower and upper bound of an interval for ``value``, in ``unit``. The
+        coverage level is not stored here; state it in ``source_note``.
+    source_note : str or None
+        Free-text origin of the value, such as a source file name.
+    """
 
     value: float
     unit: str = Field(min_length=1)
@@ -33,7 +61,20 @@ class Quantity(BaseModel):
 
 
 class Location(BaseModel):
-    """Geographic coordinates with explicit spatial precision."""
+    """Geographic coordinates with explicit spatial precision.
+
+    Attributes
+    ----------
+    latitude : float
+        Latitude in decimal degrees, within [-90, 90].
+    longitude : float
+        Longitude in decimal degrees, within [-180, 180].
+    precision_m : float
+        Spatial precision of the coordinates in metres; positive. Default 10.0.
+        It is the stated positional uncertainty of the point.
+    provenance : Provenance
+        Provenance tag of the coordinates. Defaults to MEASURED when not given.
+    """
 
     latitude: float = Field(ge=-90.0, le=90.0)
     longitude: float = Field(ge=-180.0, le=180.0)
@@ -42,7 +83,30 @@ class Location(BaseModel):
 
 
 class Building(BaseModel):
-    """Structural inventory record for a public building. Contains no personal data."""
+    """Structural inventory record for a public building. Contains no personal data.
+
+    Attributes
+    ----------
+    id : str
+        Non-empty building identifier. Dimensionless.
+    location : Location or None
+        Position, in degrees, with its own provenance and precision in metres.
+    year_built : int or None
+        Calendar year, between 1600 and 2100.
+    storeys : int or None
+        Count of storeys above ground, between 1 and 200.
+    structural_class : dict of str to float or None
+        Probability of each structural class, dimensionless in [0, 1], summing
+        to 1. The spread across classes represents classification uncertainty.
+    floor_area : Quantity or None
+        Floor area; the unit is stated in the ``Quantity``.
+    occupancy_count : Quantity or None
+        Count of occupants as a number only; no individuals are recorded.
+    field_provenance : dict of str to Provenance
+        Provenance tag per field name, as supplied by the caller.
+    field_history : dict of str to list of dict
+        Prior values per field name, for audit.
+    """
 
     id: str = Field(min_length=1)
     location: Location | None = None
@@ -75,7 +139,32 @@ def _canonical_json(payload: dict[str, Any]) -> str:
 
 
 class Assessment(BaseModel):
-    """Versioned, seeded structural assessment record with content hash."""
+    """Versioned, seeded structural assessment record with content hash.
+
+    Attributes
+    ----------
+    building_id : str
+        Identifier of the assessed building. Dimensionless.
+    method_name : str
+        Name of the method that produced ``results``.
+    method_version : str
+        Version of that method.
+    inputs : dict of str to Provenance
+        Provenance tag of each input, by input name.
+    results : dict of str to Quantity
+        Results, each in its own unit and each with its own uncertainty
+        (standard deviation, samples or interval) and provenance tag.
+    overall_provenance : Provenance or None
+        Least direct tag among all inputs and results. Computed on validation;
+        a supplied value that disagrees raises an error.
+    seed : int or None
+        Random seed used to produce ``results``, where randomness was used.
+    timestamp : datetime
+        Creation time in UTC. Defaults to the current time.
+    content_hash : str
+        SHA-256 hex digest of all other fields, computed on validation. A
+        supplied value that does not match raises an error.
+    """
 
     building_id: str = Field(min_length=1)
     method_name: str = Field(min_length=1)
@@ -110,6 +199,14 @@ class Assessment(BaseModel):
         return self
 
     def compute_hash(self) -> str:
-        """Compute deterministic SHA-256 content hash over all fields except content_hash."""
+        """Compute deterministic SHA-256 content hash over all fields except content_hash.
+
+        Returns
+        -------
+        str
+            Lowercase hexadecimal SHA-256 digest of the canonical JSON form of
+            the record. Dimensionless and exact; it carries no uncertainty and
+            has no provenance tag of its own.
+        """
         data = self.model_dump(mode="json", exclude={"content_hash"})
         return hashlib.sha256(_canonical_json(data).encode("utf-8")).hexdigest()
