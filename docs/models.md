@@ -30,9 +30,7 @@ from koinon_schema import Assessment, Building, Provenance, Quantity
 
 assert Building(id="SCH-001").id == "SCH-001"
 
-result = Quantity(
-    value=3.2, unit="Hz", provenance=Provenance.SYNTHETIC, interval=(3.05, 3.35)
-)
+result = Quantity(value=3.2, unit="Hz", provenance=Provenance.SYNTHETIC, interval=(3.05, 3.35))
 a = Assessment(
     building_id="SCH-001",
     method_name="demo",

@@ -20,6 +20,22 @@
     {
       "id": "S5",
       "description": "the exported JSON Schema validates the examples using a second, independent validator (jsonschema)."
+    },
+    {
+      "id": "D1",
+      "description": "every module under src/ has a docs/ page."
+    },
+    {
+      "id": "D2",
+      "description": "every code block marked as an example in docs/ runs."
+    },
+    {
+      "id": "D3",
+      "description": "CHANGELOG.md has a section for every tag and the pyproject.toml version matches the latest tag."
+    },
+    {
+      "id": "D4",
+      "description": "no commit subject lacks an allowed prefix or contains an attribution trailer."
     }
   ]
 }
