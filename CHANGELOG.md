@@ -1,5 +1,18 @@
 # Changelog
 
+## v0.1.1
+
+### Added
+- NumPy-style docstrings on every public module, class and function, stating units,
+  provenance tag of what is returned and what any uncertainty represents.
+- Ruff `D` (pydocstyle) rules with the numpy convention, enforced on `src/`.
+
+### Changed
+- Nothing in behaviour. Gates S1 to S5, D1 to D4 and the content hash are unchanged.
+
+### Fixed
+- Nothing.
+
 ## v0.1.0
 
 ### Added
