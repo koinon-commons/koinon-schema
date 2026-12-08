@@ -1,4 +1,9 @@
-"""CLI for koinon-schema."""
+"""CLI for koinon-schema.
+
+Provides ``validate`` and ``export-schema`` commands. The CLI reports pass or
+fail per file and computes no quantities, so it has no units, provenance tag or
+uncertainty of its own.
+"""
 
 from __future__ import annotations
 
@@ -11,6 +16,20 @@ from koinon_schema.schema_io import export_schema, load_and_validate
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Run the koinon-schema command line.
+
+    Parameters
+    ----------
+    argv : list of str or None
+        Arguments, excluding the program name. ``None`` reads ``sys.argv``.
+
+    Returns
+    -------
+    int
+        Exit status: 0 on success, 1 if no JSON files were found or any file
+        failed validation. A status code; no units, provenance tag or
+        uncertainty.
+    """
     parser = argparse.ArgumentParser(prog="koinon-schema", description="Koinon schema tools.")
     sub = parser.add_subparsers(dest="command", required=True)
 
