@@ -12,7 +12,7 @@ from koinon_schema.cli import main
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
-BASELINE = "cf165ae"  # last commit before the catch-up; earlier subjects predate the prefix rule
+BASELINE = "da6b350"  # last commit before the catch-up; earlier subjects predate the prefix rule
 PREFIXES = ("feat:", "fix:", "test:", "docs:", "refactor:", "chore:", "wip:")
 TRAILER = re.compile(r"co-authored-by|generated with|claude|anthropic|gemini|openai", re.I)
 EXAMPLE_BLOCK = re.compile(r"```python example\n(.*?)```", re.S)
