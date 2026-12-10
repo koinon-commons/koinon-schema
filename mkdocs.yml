@@ -1,0 +1,19 @@
+site_name: koinon-schema
+site_description: Shared data contracts, provenance tags, and JSON Schema validation for Koinon Commons.
+site_url: https://koinon-commons.github.io/koinon-schema/
+repo_url: https://github.com/koinon-commons/koinon-schema
+docs_dir: docs
+theme:
+  name: material
+nav:
+  - Home: index.md
+  - Modules:
+      - provenance: provenance.md
+      - models: models.md
+      - schema_io: schema_io.md
+      - cli: cli.md
+  - METHODS: METHODS.md
+  - DECISIONS: DECISIONS.md
+  - DEPENDENCIES: DEPENDENCIES.md
+  - NEEDS_SOURCES: NEEDS_SOURCES.md
+strict: true
