@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased
+
+### Added
+- README badges, install note and repository map.
+- `CITATION.cff` and `SECURITY.md`.
+- GitHub Actions workflow `ci.yml` (ruff, pyright, pytest, licence gate).
+- Documentation site: `mkdocs.yml` and `docs.yml` workflow (mkdocs-material, built in CI only).
+
+### Changed
+- Nothing in behaviour.
+
+### Fixed
+- Nothing.
+
 ## v0.1.1
 
 ### Added
