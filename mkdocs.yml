@@ -5,9 +5,24 @@ repo_url: https://github.com/koinon-commons/koinon-schema
 docs_dir: docs
 theme:
   name: material
+  features:
+    - navigation.sections
+    - content.code.copy
+markdown_extensions:
+  - pymdownx.arithmatex:
+      generic: true
+  - tables
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
 nav:
   - Home: index.md
-  - Modules:
+  - Gallery: gallery.md
+  - Theory: theory.md
+  - Worked examples: examples.md
+  - Field reference: field_reference.md
+  - Status: status.md
+  - API:
       - provenance: provenance.md
       - models: models.md
       - schema_io: schema_io.md
