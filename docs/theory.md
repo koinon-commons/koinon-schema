@@ -42,3 +42,10 @@ $\left|\sum_k p_k - 1\right| \le 10^{-6}$.
 
 This package defines records only. It computes no structural risk and makes no statement
 that any building is safe or unsafe.
+
+## Detailed pages
+
+- [Provenance order](theory/provenance_order.md)
+- [Content hash](theory/content_hash.md)
+- [Uncertainty representations](theory/uncertainty.md)
+- [Schema contract](theory/schema_contract.md)

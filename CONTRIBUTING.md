@@ -5,3 +5,4 @@
 3. Never commit personal data, secrets, or safety verdicts.
 4. Every quantity must carry a provenance tag and uncertainty where applicable.
 5. Run `uv run python scripts/gate.py` before opening a pull request.
+6. Docs examples print their own output: edit the code, then run `uv run python scripts/refresh_doc_outputs.py` and `uv run python scripts/gen_api_reference.py`. Build the site with `uvx --with mkdocs-material mkdocs build --strict`.

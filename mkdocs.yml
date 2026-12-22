@@ -7,28 +7,55 @@ theme:
   name: material
   features:
     - navigation.sections
+    - navigation.top
     - content.code.copy
+    - search.suggest
 markdown_extensions:
   - pymdownx.arithmatex:
       generic: true
   - tables
+  - admonition
+  - def_list
 extra_javascript:
   - javascripts/mathjax.js
   - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
 nav:
   - Home: index.md
+  - Tutorials:
+      - 1 Quickstart: tutorials/01_quickstart.md
+      - 2 Provenance: tutorials/02_provenance.md
+      - 3 Uncertainty: tutorials/03_uncertainty.md
+      - 4 Tamper evidence: tutorials/04_tamper_evidence.md
+      - 5 JSON Schema interop: tutorials/05_json_schema_interop.md
+  - How-to guides:
+      - Validate in CI: guides/validate_in_ci.md
+      - Sparse records: guides/sparse_records.md
+      - Read validation errors: guides/read_errors.md
+      - Use from another tool: guides/use_from_another_tool.md
+  - Concepts:
+      - Architecture: architecture.md
+      - Theory overview: theory.md
+      - Provenance order: theory/provenance_order.md
+      - Content hash: theory/content_hash.md
+      - Uncertainty: theory/uncertainty.md
+      - Schema contract: theory/schema_contract.md
   - Gallery: gallery.md
-  - Theory: theory.md
   - Worked examples: examples.md
-  - Field reference: field_reference.md
-  - Status: status.md
-  - API:
+  - Reference:
+      - API reference: api_reference.md
+      - Field reference: field_reference.md
       - provenance: provenance.md
       - models: models.md
       - schema_io: schema_io.md
       - cli: cli.md
-  - METHODS: METHODS.md
-  - DECISIONS: DECISIONS.md
-  - DEPENDENCIES: DEPENDENCIES.md
-  - NEEDS_SOURCES: NEEDS_SOURCES.md
+  - Project:
+      - Limitations: limitations.md
+      - FAQ: faq.md
+      - Glossary: glossary.md
+      - Performance: performance.md
+      - Status: status.md
+      - Changelog: changelog.md
+      - METHODS: METHODS.md
+      - DEPENDENCIES: DEPENDENCIES.md
+      - NEEDS_SOURCES: NEEDS_SOURCES.md
 strict: true
