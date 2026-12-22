@@ -18,30 +18,36 @@ uv sync
 ## Validate the examples
 
 ```python example
+import contextlib
+import io
+
 from koinon_schema.cli import main
 
-status = main(["validate", "examples/"])
+buf = io.StringIO()
+with contextlib.redirect_stdout(buf):
+    status = main(["validate", "examples/"])
+print(buf.getvalue().replace("\\", "/"), end="")
 print("exit status:", status)
 ```
 
 Output:
 
 ```text
-OK: examples\01_building_complete.json
-OK: examples\02_building_sparse_id_only.json
-OK: examples\03_building_partial_location.json
-OK: examples\04_building_uncertain_class.json
-OK: examples\05_building_synthetic.json
-OK: examples\06_assessment_measured.json
-OK: examples\07_assessment_assumed.json
-OK: examples\08_assessment_illustrative.json
-OK: examples\09_assessment_synthetic.json
-OK: examples\10_assessment_mixed_provenance.json
+OK: examples/01_building_complete.json
+OK: examples/02_building_sparse_id_only.json
+OK: examples/03_building_partial_location.json
+OK: examples/04_building_uncertain_class.json
+OK: examples/05_building_synthetic.json
+OK: examples/06_assessment_measured.json
+OK: examples/07_assessment_assumed.json
+OK: examples/08_assessment_illustrative.json
+OK: examples/09_assessment_synthetic.json
+OK: examples/10_assessment_mixed_provenance.json
 exit status: 0
 ```
 
-The same command line is `uv run koinon-schema validate examples/`. Paths print with the
-separator of your operating system. The exit status is 0 only if every file is valid.
+The same command line is `uv run koinon-schema validate examples/`. On Windows the paths print with backslashes; the block above normalises them to forward
+slashes so the output is the same everywhere. The exit status is 0 only if every file is valid.
 
 ## Build a building record
 
