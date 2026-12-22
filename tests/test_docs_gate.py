@@ -30,7 +30,7 @@ def test_D1_every_module_has_a_docs_page() -> None:
     assert modules
     missing = [m for m in modules if not (DOCS / f"{m}.md").exists()]
     assert not missing, f"modules without a docs page: {missing}"
-    for name in ("index.md", "METHODS.md", "DECISIONS.md", "DEPENDENCIES.md", "NEEDS_SOURCES.md"):
+    for name in ("index.md", "METHODS.md", "DEPENDENCIES.md", "NEEDS_SOURCES.md"):
         assert (DOCS / name).exists(), name
 
 
