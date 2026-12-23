@@ -104,7 +104,7 @@ Captions with case, parameters and provenance are on the [gallery page](https://
 | [Theory](https://koinon-commons.github.io/koinon-schema/theory/) | provenance order, content hash, uncertainty, schema contract |
 | [API reference](https://koinon-commons.github.io/koinon-schema/api_reference/) | every public class, function and method, generated from docstrings |
 | [Limitations](https://koinon-commons.github.io/koinon-schema/limitations/) | what the package does not do and what the evidence does not show |
-| [`notebooks/`](notebooks/) | two executed Jupyter notebooks |
+| [`notebooks/`](notebooks/) | three executed Jupyter notebooks |
 
 ## Verification
 
@@ -120,7 +120,7 @@ pyright and a licence gate, and the docs build with `mkdocs build --strict`.
 
 | Item | State (2026-12-22) |
 |---|---|
-| Version | 0.1.1, alpha |
+| Version | 0.1.2, alpha |
 | CI (ruff, pyright, pytest, licence gate) | on every push |
 | Docs site | live on GitHub Pages, strict build |
 | Real data | none; every figure and record is SYNTHETIC |

@@ -1,13 +1,15 @@
 # Changelog
 
-## Unreleased
+## v0.1.2
 
 ### Added
 - Five tutorials, four how-to guides, architecture, theory pages (provenance order, content hash,
   uncertainty, schema contract), FAQ, glossary, limitations, performance and changelog pages.
 - Generated API reference (`scripts/gen_api_reference.py`) covering every public name.
 - `scripts/refresh_doc_outputs.py`: runs docs examples and writes their outputs.
-- Two executed notebooks under `notebooks/`.
+- Three executed notebooks under `notebooks/` (provenance, tamper evidence and schema, uncertainty).
+- References section on the content hash theory page: FIPS 180-4 and RFC 8785, both checked
+  against the publisher on 2026-12-22.
 - Figures: hash sensitivity, example field presence, validation throughput.
 - Tests: provenance algebra, hash properties, schema contract, doc outputs, notebooks, docs assets.
 - Docs: gallery, theory, worked examples, generated field reference and status pages.
