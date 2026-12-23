@@ -38,6 +38,11 @@ and does not show.
   See [Performance](performance.md).
 - CI runs on Linux with Python 3.12 only. Windows behaviour is covered by local runs by the
   maintainer, not by CI.
+- No real data is shipped. This package defines a data contract, so its examples need only the
+  shape of a record, not measured values. Bundling a real building assessment would add no test
+  of the contract, and a real record would need its own source URL, licence and retrieval date
+  recorded. All records are tagged SYNTHETIC. Real-data examples belong in the packages that
+  produce measurements, not in the schema.
 
 ## Status
 

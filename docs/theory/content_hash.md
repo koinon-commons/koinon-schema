@@ -53,3 +53,13 @@ write numbers the same way. The JSON Canonicalization Scheme in RFC 8785 is a re
 published standard, but this package does not claim to implement it, and the two may differ.
 The acceptance test S4 checks that the hash is stable across runs; the CI matrix does not
 include a second language implementation.
+
+## References
+
+- NIST, *Secure Hash Standard (SHS)*, FIPS PUB 180-4, August 2015.
+  DOI [10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4).
+- A. Rundgren, B. Jordan and S. Erdtman, *JSON Canonicalization Scheme (JCS)*, RFC 8785,
+  June 2020. [rfc-editor.org/rfc/rfc8785](https://www.rfc-editor.org/rfc/rfc8785).
+
+Both were checked against the publisher pages on 2026-12-22. No other external literature is cited
+in this repository.
