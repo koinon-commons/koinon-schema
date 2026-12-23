@@ -38,7 +38,7 @@ All figures on this site are generated from the package's own code on SYNTHETIC 
 
 ## Notebooks
 
-Executed notebooks with stored outputs are in the repository under
+Three executed notebooks with stored outputs are in the repository under
 [`notebooks/`](https://github.com/koinon-commons/koinon-schema/tree/main/notebooks).
 
 ## Pages

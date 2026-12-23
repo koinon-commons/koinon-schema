@@ -134,6 +134,66 @@ NB2 = [
 ]
 
 
+NB3 = [
+    (
+        "md",
+        "# Carrying uncertainty\n\nA `Quantity` stores a value, a unit, a provenance tag and at "
+        "most one description of its uncertainty. All records are SYNTHETIC.",
+    ),
+    (
+        "code",
+        "from koinon_schema import Provenance, Quantity\n"
+        "q = Quantity(value=3.2, unit='Hz', provenance=Provenance.SYNTHETIC, std_dev=0.08)\n"
+        "q.value, q.unit, q.std_dev",
+    ),
+    ("md", "A negative standard deviation is rejected."),
+    (
+        "code",
+        "try:\n"
+        "    Quantity(value=3.2, unit='Hz', provenance=Provenance.SYNTHETIC, std_dev=-0.1)\n"
+        "except ValueError as exc:\n"
+        "    print(exc.errors()[0]['type'], exc.errors()[0]['loc'])",
+    ),
+    ("md", "Samples are stored as given; the package only checks that the list is not empty."),
+    (
+        "code",
+        "import statistics\n"
+        "draws = [3.11, 3.25, 3.19, 3.30, 3.15, 3.22, 3.18]\n"
+        "qs = Quantity(\n"
+        "    value=statistics.mean(draws), unit='Hz', provenance=Provenance.SYNTHETIC,\n"
+        "    samples=draws,\n"
+        ")\n"
+        "round(qs.value, 4), len(qs.samples), round(statistics.stdev(qs.samples), 4)",
+    ),
+    ("md", "An interval is a lower and an upper bound. Coverage goes in `source_note`."),
+    (
+        "code",
+        "qi = Quantity(\n"
+        "    value=3.2, unit='Hz', provenance=Provenance.SYNTHETIC, interval=(3.05, 3.35),\n"
+        "    source_note='95 percent interval, demo',\n"
+        ")\n"
+        "print(qi.interval, qi.source_note)\n"
+        "try:\n"
+        "    Quantity(value=3.2, unit='Hz', provenance=Provenance.SYNTHETIC, interval=(3.4, 3.0))\n"
+        "except ValueError as exc:\n"
+        "    print(exc.errors()[0]['msg'])",
+    ),
+    (
+        "md",
+        "The three forms are independent of each other and of `value`. The schema checks shape, "
+        "not consistency.",
+    ),
+    (
+        "code",
+        "odd = Quantity(\n"
+        "    value=10.0, unit='Hz', provenance=Provenance.SYNTHETIC, std_dev=0.5,\n"
+        "    interval=(1.0, 2.0),\n"
+        ")\n"
+        "odd.value, odd.interval",
+    ),
+]
+
+
 def build(name: str, cells: list[tuple[str, str]]) -> None:
     """Create, execute and write one notebook."""
     nb = nbformat.v4.new_notebook()
@@ -157,3 +217,4 @@ if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     build("01_provenance_propagation.ipynb", NB1)
     build("02_tamper_evidence_and_schema.ipynb", NB2)
+    build("03_uncertainty.ipynb", NB3)
